@@ -1,0 +1,19 @@
+# Core Azure AI
+azure-ai-projects>=2.0.0b2
+azure-identity
+
+# OpenTelemetry (Telemetry) - PINNED for azure-monitor compatibility
+opentelemetry-api==1.38.0
+opentelemetry-sdk==1.38.0
+azure-monitor-opentelemetry-exporter==1.0.0b45
+
+# SDK
+openai==2.14.0
+
+# Utilities
+pyyaml==6.0.3
+httpx==0.28.1
+python-dotenv==1.2.1
+
+# MCP Server
+mcp==1.25.0

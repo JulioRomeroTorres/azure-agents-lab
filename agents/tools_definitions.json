@@ -1,0 +1,41 @@
+[
+    {
+        "name": "search_templates",
+        "description": "Busca plantillas de documentos corporativos en la base de datos. Retorna el doc_id y las variable_definitions de cada plantilla encontrada. Usa el doc_id para luego llamar a render_template.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Texto de búsqueda para encontrar plantillas. Ejemplos: 'vacaciones', 'renuncia', 'cotización'."
+                }
+            },
+            "required": [
+                "query"
+            ]
+        },
+        "strict": false
+    },
+    {
+        "name": "render_template",
+        "description": "Renderiza una plantilla de documento reemplazando las variables {{variable}} con los valores proporcionados. IMPORTANTE: Usa el doc_id obtenido de search_templates.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "doc_id": {
+                    "type": "string",
+                    "description": "El doc_id de la plantilla obtenido de search_templates."
+                },
+                "variables_json": {
+                    "type": "string",
+                    "description": "String JSON con los nombres de las variables como claves y sus valores. Ejemplo: {\"nombre_supervisor\": \"Juan\", \"dias_totales\": \"5\"}"
+                }
+            },
+            "required": [
+                "doc_id",
+                "variables_json"
+            ]
+        },
+        "strict": false
+    }
+]
