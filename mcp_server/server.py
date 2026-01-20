@@ -4,6 +4,7 @@ MCP Tool Server for Drafting Agent.
 Expone el agente de Foundry como herramientas MCP para ser consumidas
 por cualquier cliente compatible con el protocolo MCP.
 """
+from datetime import datetime
 from mcp.server.fastmcp import FastMCP
 from starlette.responses import JSONResponse
 
@@ -92,17 +93,35 @@ def send_message(message: str, conversation_id: str = None) -> dict:
 def create_conversation() -> dict:
     """
     Crea una nueva conversación vacía con el agente.
-    
+
     Útil para inicializar una sesión antes de enviar mensajes.
-    
+
     Returns:
         dict con:
         - conversation_id: ID de la nueva conversación
     """
     manager = get_conversation_manager()
     conversation_id = manager.create()
-    
+
     return {"conversation_id": conversation_id}
+
+
+@mcp.tool()
+def get_current_time() -> dict:
+    """
+    Obtiene la hora actual del sistema.
+
+    Returns:
+        dict con:
+        - timestamp: Timestamp en formato ISO 8601
+        - readable: Hora en formato legible
+    """
+    now = datetime.now()
+
+    return {
+        "timestamp": now.isoformat(),
+        "readable": now.strftime("%Y-%m-%d %H:%M:%S")
+    }
 
 
 # Exponer app ASGI para producción (uvicorn/gunicorn)
